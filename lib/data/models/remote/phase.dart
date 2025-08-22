@@ -1,46 +1,32 @@
-import 'package:todo/data/models/remote/task.dart';
+import '../../../index.dart';
 
 class Phase {
   final String id;
   final String name;
-  final String description;
   final DateTime startDate;
   final DateTime endDate;
   final int orderIndex; // Thứ tự của giai đoạn
   final TaskStatus status; // Sử dụng enum thay vì String
-  List<Task>? tasks;
 
   Phase({
     required this.id,
     required this.name,
-    required this.description,
     required this.startDate,
     required this.endDate,
     required this.orderIndex,
-    this.status = TaskStatus.notStarted,
-    this.tasks,
+    this.status = TaskStatus.inProgress,
   }) : assert(endDate.isAfter(startDate)),
        assert(orderIndex >= 0);
 
   // Chuyển đổi từ JSON sang đối tượng Phase
   factory Phase.fromJson(Map<String, dynamic> json) {
-    List<Task>? taskList;
-    if (json['tasks'] != null) {
-      taskList =
-          (json['tasks'] as List).map((task) => Task.fromJson(task)).toList();
-    }
     return Phase(
       id: json['id'],
       name: json['name'],
-      description: json['description'],
-      startDate:
-          json['startDate'] != null
-              ? DateTime.tryParse(json['startDate']) ?? DateTime.now()
-              : DateTime.now(),
+      startDate: json['startDate'] != null ? DateTime.tryParse(json['startDate']) ?? DateTime.now() : DateTime.now(),
       endDate: DateTime.parse(json['endDate']),
       orderIndex: json['orderIndex'],
       status: TaskStatusExtension.fromString(json['status'] ?? 'Chưa bắt đầu'),
-      tasks: taskList,
     );
   }
 
@@ -49,11 +35,28 @@ class Phase {
     return {
       'id': id,
       'name': name,
-      'description': description,
       'startDate': startDate.toIso8601String(),
       'endDate': endDate.toIso8601String(),
       'orderIndex': orderIndex,
       'status': status.name,
     };
+  }
+
+  Phase copyWith({
+    String? id,
+    String? name,
+    DateTime? startDate,
+    DateTime? endDate,
+    int? orderIndex,
+    TaskStatus? status,
+  }) {
+    return Phase(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      orderIndex: orderIndex ?? this.orderIndex,
+      status: status ?? this.status,
+    );
   }
 }

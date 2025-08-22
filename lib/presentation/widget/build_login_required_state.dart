@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/remote/firebase_auth_service.dart';
+import '../../core/service/firebase_auth_service.dart';
 
 class BuildLoginRequiredState extends StatelessWidget {
   const BuildLoginRequiredState({super.key});
@@ -20,7 +20,7 @@ class BuildLoginRequiredState extends StatelessWidget {
           const SizedBox(height: 16),
           ElevatedButton.icon(
             onPressed: () {
-              FirebaseAuthService().login();
+              FirebaseAuthService().login(context);
             },
             icon: const Icon(Icons.login),
             label: const Text('Đăng nhập'),

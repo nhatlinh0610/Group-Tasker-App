@@ -1,16 +1,16 @@
-import 'bloc/group/project_cubit.dart';
-import 'bloc/navigation/navigation_cubit.dart';
-import 'bloc/recurring/recurring_reminders_cubit.dart';
-import 'bloc/theme/theme_cubit.dart';
-import 'data/local/DatabaseHelper.dart';
 import 'index.dart';
-//flutterfire configure --project=flutterfire configure --project=todo-ac30e
 
 void main() async {
-  // await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
-  runApp(const MyApp());
+  final notificationService = FirebaseNotificationService();
+  await notificationService.init();
+  FirebaseFirestore.instance.settings = const Settings(
+    persistenceEnabled: true,
+    cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
+  );
+
+  runApp(AppLifecycleManager(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -21,22 +21,11 @@ class MyApp extends StatelessWidget {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => ThemeCubit()),
-        BlocProvider(
-          create:
-              (context) => TasksCubit(databaseHelper: DatabaseHelper.instance),
-        ),
-        BlocProvider(
-          create:
-              (context) => RecurringRemindersCubit(
-                databaseHelper: DatabaseHelper.instance,
-              ),
-        ),
         BlocProvider(create: (context) => NavigationCubit()),
+        BlocProvider(create: (context) => ChatCubit(chatRepo: ChatRepository())),
         BlocProvider(
           create:
-              (context) => ProjectManagerCubit(
-                groupRepository: ProjectManagerRepository(),
-              )..readAll(),
+              (context) => GroupManagerCubit(groupRepository: GroupManagerRepository())..loadGroupList(keepAlive: true),
         ),
       ],
       child: BlocBuilder<ThemeCubit, ThemeState>(

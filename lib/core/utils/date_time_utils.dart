@@ -1,19 +1,17 @@
 import '../../../index.dart';
 
 class DateTimeUtils {
-  Future<DateTime?> selectDueDate(
+  static Future<DateTime?> selectDate(
     BuildContext context, {
-    DateTime? selectedDueDate,
+    required DateTime initialDate,
+    required DateTime firstDate,
+    required DateTime lastDate,
   }) async {
-    final pickedDate = await showDatePicker(
+    return await showDatePicker(
       context: context,
-      initialDate: selectedDueDate ?? DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2101),
+      initialDate: initialDate,
+      firstDate: firstDate,
+      lastDate: lastDate,
     );
-    if (pickedDate != null) {
-      return selectedDueDate = pickedDate;
-    }
-    return null;
   }
 }
