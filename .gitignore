@@ -2,6 +2,7 @@ T?p nh?y c?m Firebase
 lib/firebase_options.dart
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
+.env
 
 Android/Flutter build outputs
 build/
@@ -17,7 +18,7 @@ Flutter/Dart
 .pub/
 pubspec.lock
 
-T?p t?m và local config
+T?p t?m vï¿½ local config
 *.log
 *.tmp
 *.bak
@@ -26,7 +27,7 @@ T?p t?m và local config
 .vscode/
 local.properties
 
-T?p nh?y c?m khác
+T?p nh?y c?m khï¿½c
 *.env
 *.key
 *.pem

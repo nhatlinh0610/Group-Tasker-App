@@ -3,10 +3,10 @@ import 'package:http/http.dart' as http;
 import '../../index.dart';
 
 class CloudinaryService {
-  static const String cloudName = 'dednwhgrd';
-  static const String uploadPreset = 'assignments';
-  static const String apiKey = '235795621244819'; // ko có sever nên dùng api key tạm
-  static const String apiSecret = 'ApeerrcUihNEaZ-Ei7eJK5tE7v8'; // ko có sever nên dùng api key tạm
+  static final String cloudName = dotenv.env['CLOUDINARY_CLOUD_NAME'] ?? '';
+  static final String uploadPreset = dotenv.env['CLOUDINARY_UPLOAD_PRESET'] ?? '';
+  static final String apiKey = dotenv.env['CLOUDINARY_API_KEY'] ?? '';
+  static final String apiSecret = dotenv.env['CLOUDINARY_API_SECRET'] ?? '';
   final CloudinaryPublic cloudinary = CloudinaryPublic(cloudName, uploadPreset);
 
   String generateSignature(String publicId, int timestamp, String apiSecret) {
@@ -62,17 +62,10 @@ class CloudinaryService {
         final timestamp = DateTime.now().millisecondsSinceEpoch ~/ 1000;
         String signature = generateSignature(publicId, timestamp, apiSecret);
 
-        final apiUrl = Uri.parse(
-          'https://api.cloudinary.com/v1_1/$cloudName/$resourceType/destroy',
-        );
+        final apiUrl = Uri.parse('https://api.cloudinary.com/v1_1/$cloudName/$resourceType/destroy');
         final response = await http.post(
           apiUrl,
-          body: {
-            'public_id': publicId,
-            'api_key': apiKey,
-            'timestamp': '$timestamp',
-            'signature': signature,
-          },
+          body: {'public_id': publicId, 'api_key': apiKey, 'timestamp': '$timestamp', 'signature': signature},
         );
         if (response.statusCode == 200) {
           final responseBody = jsonDecode(response.body);
@@ -120,10 +113,7 @@ class CloudinaryService {
 
       final status = await requestStoragePermission();
       if (status == false) {
-        showErrorDialog(
-          context,
-          'Không có quyền truy cập bộ nhớ. Vui lòng cấp quyền trong cài đặt.',
-        );
+        showErrorDialog(context, 'Không có quyền truy cập bộ nhớ. Vui lòng cấp quyền trong cài đặt.');
         return false;
       }
       final response = await http.get(Uri.parse(url));

@@ -65,6 +65,7 @@ dependencies:
   firebase_messaging: ^15.2.7
   flutter_local_notifications: ^19.3.0
   cloud_functions: ^5.6.1
+  flutter_dotenv: ^6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -84,6 +85,7 @@ flutter:
   assets:
     - assets/
     - assets/sounds/send.mp3
+    - .env
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.

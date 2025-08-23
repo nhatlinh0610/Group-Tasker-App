@@ -9,7 +9,7 @@ void main() async {
     persistenceEnabled: true,
     cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
   );
-
+  await dotenv.load(fileName: ".env");
   runApp(AppLifecycleManager(child: MyApp()));
 }
 
